@@ -1,7 +1,7 @@
-let gobalerrors = (err, req, res, next) => {
-  console.log(err.stack);
-  res.status(500).json({ msg: "something went wrong ❌" });
-  next();
+let globalerrors=(err,req,res,next)=>{
+   console.error(err.stack)
+   res.status(500).send('Something Went Wrong❌')
+   next();
 }
-module.exports = gobalerrors
 
+module.exports=globalerrors
